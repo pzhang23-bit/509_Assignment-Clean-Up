@@ -1,44 +1,57 @@
-# Tic Tac Toe
+# Grid World Visualization - part 1 and 2
 
 ## 1. Problem Description
-#### This problem requires implementing a Tic-Tac-Toe game in which two players 
-#### take turns placing marks (X or O) on a 3x3 grid. The program should:
-### The program checks:
-#### Horizontal lines (3 rows)
-#### Vertical lines (3 columns)
-#### Two diagonal lines
+### This program visualizes robot positions in a **10x10 Grid World**.  
+## It allows you to:
+- Display robot locations on a 2D grid using red dots
+- Label each robot with an index
+- Update robot positions based on actions (`up`, `down`, `left`, `right`)
+- Visualize the grid **before and after moving robots**
 
-#### If one player has 3 identical marks in a line, that player is the winner.
-#### If there is no such line, the result is a draw.
+## The grid coordinates start at `(0,0)` in the top-left corner, and row indices increase downward.
 
-## 2. how to run
-### Accept user input for each turn
-#### Validate moves
-#### Detect a win or a draw
+---
 
-#### The game ends when one player aligns three marks horizontally, vertically, or diagonally, or when the board is full.
+## 2. How to Run the Solution
 
-## 3. Solution / Associate Explanation
+### Dependencies
+- Python 3.6+
+- NumPy (`pip install numpy`)
+- Matplotlib (`pip install matplotlib`)
 
-### The program stores the board as a nested list:
+### The program will:
+1. Show the grid **before moving** the robots  
+2. Apply the specified actions to each robot  
+3. Show the grid **after moving** the robots  
 
-### Approach
-### 1. Loop through each row and column (`i = 0~2`)
-   ### If three cells in the same row are equal (`board[i][0] == board[i][1] == board[i][2]`)
-   ### Or same column (`board[0][i] == board[1][i] == board[2][i]`)
-   ### Return that symbol (`'X'` or `'O'`)
+---
 
-## Check both diagonals:
-   ### Left-top to right-bottom → `(0,0), (1,1), (2,2)`
-   ### Right-top to left-bottom → `(0,2), (1,1), (2,0)`
+## 3. Associate Explanation (Approach)
 
-## 3. If no winning pattern is found, return `"Draw"`.
+### Step 1: Display function
+- `display_grid(locations, title)` plots each robot as a red dot  
+- Adds text labels for robot indices  
+- Sets grid size and inverts y-axis to match conventional top-left origin
 
-### This approach ensures all 8 possible winning cases are checked.
+### Step 2: Update function
+- `update_location(current_location, action)` moves robots according to:
+  - `"up"` → decrease row index
+  - `"down"` → increase row index
+  - `"left"` → decrease column index
+  - `"right"` → increase column index
+- Movement is bounded within the 10x10 grid
+
+### Step 3: Visualization
+- Original robot locations are displayed first  
+- Updated positions after applying actions are displayed next
+
+#### This approach provides a **clear visual understanding** of robot movements in a grid environment.
+
+---
 
 ## 4. Sample Input / Output
+
 ### Input
-
-
-
+- locations = np.array([[0,0],[5,5],[9,9],[3,7]])
+- actions = ["up","left","down","right"]
 
